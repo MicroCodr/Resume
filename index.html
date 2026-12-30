@@ -16,13 +16,12 @@
           <img src="/mark.svg" width="36" height="36" alt="">
           <span>AYUSH<span class="identity-last"> SINGH</span></span>
         </a>
-        <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">≡</span></button>
         <nav id="navigation" aria-label="Main navigation">
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
           <a href="#education">Education</a>
         </nav>
-        <a class="header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+        <button class="header-contact" type="button" id="open-explore" aria-haspopup="dialog">Explore <kbd>⌘ K</kbd></button>
       </div>
     </header>
     <main id="main">
@@ -32,21 +31,27 @@
           <h1 id="hero-title">AYUSH<br><span>SINGH<span class="name-period">.</span></span></h1>
           <p class="intro">I build software for systems that have to work. My experience spans F‑15 software at Boeing, secure infrastructure in the U.S. Army, and workflow automation.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#experience">Explore experience <span aria-hidden="true">↘</span></a>
-            <a class="button quiet" href="#projects">View projects <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="#experience" data-experience="boeing">Explore experience <span aria-hidden="true">↘</span></a>
+            <button class="button quiet" type="button" data-print>Print résumé <span aria-hidden="true">↗</span></button>
           </div>
         </div>
-        <figure class="web-panel">
-          <figcaption><span><span class="status-dot"></span> PROJECT WEB</span><span class="panel-count">04 PROJECTS</span></figcaption>
-          <div class="web-plot">
-            <canvas aria-hidden="true"></canvas>
-            <div class="web-nodes" aria-label="Featured projects"></div>
+        <section class="web-panel" aria-label="Featured projects">
+          <div class="web-header"><span><span class="status-dot"></span> FEATURED WORK</span><div class="showcase-views" role="group" aria-label="Project viewer layout"><button type="button" data-view="web" aria-pressed="true">Web</button><button type="button" data-view="deck" aria-pressed="false">Deck</button></div></div>
+          <div class="web-plot" id="project-web">
+            <div class="web-world"><canvas aria-hidden="true"></canvas><div class="web-nodes" aria-label="Project nodes"></div></div>
+            <button class="icon-button web-reset" type="button" aria-label="Reset project web view" title="Reset view">⌖</button>
+            <p class="web-instruction">DRAG TO EXPLORE</p>
           </div>
+          <div class="project-deck" aria-label="Project carousel" hidden></div>
           <div class="web-caption">
-            <p id="web-selection" aria-live="polite"></p>
-            <a class="web-link" href="#projects" aria-label="View selected project">↗</a>
+            <div class="web-selection"><p id="project-counter"></p><p id="web-selection" aria-live="polite"></p></div>
+            <div class="web-actions">
+              <button class="icon-button" id="previous-project" type="button" aria-label="Previous project">←</button>
+              <button class="icon-button" id="next-project" type="button" aria-label="Next project">→</button>
+              <a class="icon-button web-link" href="#projects" aria-label="View selected project">↗</a>
+            </div>
           </div>
-        </figure>
+        </section>
         <div class="hero-footer"><span>LONG BEACH, CA</span><a href="#experience">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
       </section>
       <section class="section shell" id="experience" aria-labelledby="experience-title">
@@ -57,15 +62,52 @@
           <button id="boeing-tab" role="tab" type="button" aria-controls="boeing" aria-selected="true">The Boeing Company</button>
           <button id="army-tab" role="tab" type="button" aria-controls="army" aria-selected="false" tabindex="-1">U.S. Army</button>
         </div>
-        <article class="experience-card boeing" id="boeing" role="tabpanel" aria-labelledby="boeing-tab" tabindex="0">
-          <div class="experience-copy">
+        <article class="boeing" id="boeing" role="tabpanel" aria-labelledby="boeing-tab" tabindex="0">
+          <header class="experience-copy boeing-intro">
             <p class="eyebrow">SUMMER 2026</p>
             <h3>The Boeing Company</h3>
             <p class="role">Software Engineering Intern · Defense Systems</p>
-            <p>Worked on software integration and interface testing for the F‑15 program. Collaborated with senior engineers on software validation and documentation.</p>
             <ul class="tags" aria-label="Technologies"><li>Ada</li><li>C++</li><li>Python</li></ul>
+          </header>
+          <div class="flight-story">
+            <figure class="flight-stage" aria-labelledby="flight-label">
+              <figcaption class="flight-header" id="flight-label"><span><span class="status-dot"></span> F-15 EAGLE</span><span id="flight-scene">01 / INTEGRATION</span></figcaption>
+              <div class="flight-view" data-renderer="photo">
+                <img class="flight-photo" src="/f15.webp" width="1200" height="800" loading="lazy" alt="Monochrome illustration of an F-15 Eagle in flight">
+                <div class="flight-model" role="img" aria-label="Rotatable exterior illustration of an F-15 Eagle"></div>
+              </div>
+              <div class="flight-toolbar" aria-label="Aircraft view controls">
+                <span id="flight-hint">SCROLL TO CHANGE VIEW</span>
+                <div class="flight-controls" hidden>
+                  <button class="icon-button" type="button" data-orbit="-1" aria-label="Rotate aircraft left">←</button>
+                  <button class="icon-button" type="button" data-orbit="1" aria-label="Rotate aircraft right">→</button>
+                  <button class="icon-button" type="button" data-orbit="0" aria-label="Reset aircraft view" title="Reset view">⌖</button>
+                </div>
+              </div>
+              <div class="chapter-controls" role="group" aria-label="Jump to a Boeing chapter">
+                <button type="button" data-chapter="0" aria-current="step"><span>01</span> Integration</button>
+                <button type="button" data-chapter="1"><span>02</span> Testing</button>
+                <button type="button" data-chapter="2"><span>03</span> Validation</button>
+              </div>
+            </figure>
+            <div class="flight-chapters">
+              <section class="flight-step" data-scene="Integration" aria-labelledby="integration-title">
+                <p class="eyebrow">01 / INTEGRATION</p>
+                <h4 id="integration-title">Software integration</h4>
+                <p>Worked in Ada, C++, and Python on software integration for the F‑15 program, helping aircraft systems exchange information reliably.</p>
+              </section>
+              <section class="flight-step" data-scene="Testing" aria-labelledby="testing-title">
+                <p class="eyebrow">02 / TESTING</p>
+                <h4 id="testing-title">Interface testing</h4>
+                <p>Built and tested interfaces between systems, checking that they behaved consistently across hardware components and in edge cases.</p>
+              </section>
+              <section class="flight-step" data-scene="Validation" aria-labelledby="validation-title">
+                <p class="eyebrow">03 / VALIDATION</p>
+                <h4 id="validation-title">Validation and documentation</h4>
+                <p>Collaborated with senior engineers to validate behavior and document safety-critical software.</p>
+              </section>
+            </div>
           </div>
-          <figure class="aircraft"><img src="/f15.webp" width="1200" height="800" loading="lazy" alt="Monochrome illustration of an F-15 Eagle in flight"><figcaption>F-15 EAGLE</figcaption></figure>
         </article>
         <article class="experience-card army" id="army" role="tabpanel" aria-labelledby="army-tab" tabindex="0" hidden>
           <div class="experience-copy">
@@ -96,10 +138,29 @@
       </section>
       <section class="section shell contact" id="contact" aria-labelledby="contact-title">
         <div><p class="eyebrow"><span class="status-dot"></span> CONTACT</p><h2 id="contact-title">LET’S CONNECT.</h2></div>
-        <a class="button primary" href="https://www.linkedin.com/in/ayush-singh/">Find me on LinkedIn <span aria-hidden="true">↗</span></a>
+        <div class="contact-links">
+          <a class="button primary" href="https://www.linkedin.com/in/ayush-singh/">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="button quiet" href="https://github.com/MicroCodr">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
     </main>
     <footer class="shell site-footer"><span>AYUSH SINGH</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <dialog id="explore-dialog" aria-labelledby="explore-title">
+      <div class="explore-header"><h2 id="explore-title">Explore portfolio</h2><button class="icon-button" type="button" data-close-explore aria-label="Close explorer">×</button></div>
+      <label class="explore-search"><span aria-hidden="true">⌕</span><input type="search" id="explore-search" placeholder="Find a section or project" aria-label="Find a section or project" autofocus></label>
+      <nav class="explore-links" aria-label="Portfolio shortcuts">
+        <a href="#experience" data-experience="boeing">Boeing · F-15 experience</a>
+        <a href="#experience" data-experience="army">U.S. Army experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/ayush-singh/">LinkedIn</a>
+        <a href="https://github.com/MicroCodr">GitHub</a>
+        <button type="button" data-print>Print résumé</button>
+      </nav>
+      <p class="empty-search" hidden>No matching sections or projects.</p>
+    </dialog>
+    <div class="reading-progress" aria-hidden="true"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
